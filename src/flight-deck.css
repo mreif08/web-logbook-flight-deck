@@ -119,6 +119,10 @@ body .MuiAppBar-root {
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
+/* small screens: no room for the route next to the title and buttons */
+@media (max-width: 899.98px) {
+  body .MuiAppBar-root { background: var(--fd-glass) !important; }
+}
 /* top bar bottom edge as a runway: navy band with dashed centerline */
 body .MuiAppBar-root::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; pointer-events: none;

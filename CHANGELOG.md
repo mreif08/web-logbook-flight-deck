@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2 — 2026-11-30
+
+- Fix: on small screens (mobile view, below 900 px) the flight route in the top bar overlapped the title and buttons. It is now hidden there; the runway edge stays.
+
 ## 1.0.1 — 2026-11-30
 
 - Fix: airport codes in the logbook were cut off. The departure/arrival cells are more compact now (smaller takeoff/landing icon, 12 px font, no extra letter spacing, less padding).
