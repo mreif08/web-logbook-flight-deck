@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2026-11-30
+
+- Fix: airport codes in the logbook were cut off. The departure/arrival cells are more compact now (smaller takeoff/landing icon, 12 px font, no extra letter spacing, less padding).
+- New variable `--fd-airport-icon`: set it to `none` to hide the takeoff/landing icons.
+
 ## 1.0.0 — 2026-11-30
 
 First release.

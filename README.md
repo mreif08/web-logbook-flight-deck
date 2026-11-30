@@ -71,6 +71,7 @@ All colors are CSS variables at the top of `custom.css` (`--fd-…`). The first 
 | `--fd-rose-opacity` | Visibility of the compass rose |
 | `--fd-grid`, `--fd-grid-major` | Chart grid lines |
 | `--fd-r`, `--fd-r-sm` | Corner radius |
+| `--fd-airport-icon` | `inline-block` shows, `none` hides the takeoff/landing icons |
 
 For larger changes edit `src/flight-deck.css` and rebuild `theme/custom.css` (embeds the fonts):
 

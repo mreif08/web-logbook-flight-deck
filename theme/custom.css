@@ -38,6 +38,7 @@ body {
   --fd-mono: 'B612 Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --fd-r: 14px;
   --fd-r-sm: 10px;
+  --fd-airport-icon: inline-block;   /* set to none to hide the takeoff/landing icons */
 }
 
 body:has(button[aria-label="Switch to light mode"]) {
@@ -345,13 +346,14 @@ body .MuiDataGrid-cell, body .MuiDataGrid-footerCell {
 }
 /* airports & registrations in cockpit typeface */
 body .MuiDataGrid-cell[data-field="departure_place"], body .MuiDataGrid-cell[data-field="arrival_place"] {
-  font-family: var(--fd-mono) !important; font-weight: 700; letter-spacing: .04em;
+  font-family: var(--fd-mono) !important; font-weight: 700; font-size: 12px; letter-spacing: 0;
+  padding: 0 4px !important;   /* compact: the app sets a fixed column width */
 }
 /* takeoff/landing symbol before airports */
 body .MuiDataGrid-cell[data-field="departure_place"]::before,
 body .MuiDataGrid-cell[data-field="arrival_place"]::before {
-  content: ''; display: inline-block; flex: none; vertical-align: -3px;
-  width: 15px; height: 15px; margin-right: 6px; background: var(--fd-navy-text);
+  content: ''; display: var(--fd-airport-icon, inline-block); flex: none; vertical-align: -2px;
+  width: 12px; height: 12px; margin-right: 3px; background: var(--fd-navy-text);
   -webkit-mask: var(--fd-ico) center / contain no-repeat; mask: var(--fd-ico) center / contain no-repeat;
 }
 body .MuiDataGrid-cell[data-field="departure_place"] {

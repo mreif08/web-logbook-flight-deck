@@ -71,6 +71,7 @@ Alle Farben sind CSS-Variablen oben in `custom.css` (`--fd-…`). Der erste Bloc
 | `--fd-rose-opacity` | Sichtbarkeit der Kompassrose |
 | `--fd-grid`, `--fd-grid-major` | Linien des Kartenrasters |
 | `--fd-r`, `--fd-r-sm` | Eckenradius |
+| `--fd-airport-icon` | `inline-block` zeigt, `none` blendet die Start-/Landesymbole aus |
 
 Für größere Änderungen `src/flight-deck.css` bearbeiten und `theme/custom.css` neu erzeugen (bettet die Schriften ein):
 
