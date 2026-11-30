@@ -87,6 +87,7 @@ python3 tools/build.py
 
 - Idee und `-custom-dir`-Ansatz inspiriert von [web-logbook-horizon](https://github.com/benbox69/web-logbook-horizon) von benbox69 (MIT).
 - Verwendete Fremd-Assets stehen in [NOTICE.md](NOTICE.md).
+- Dieses Theme wurde mit KI-Unterstützung ([Claude](https://claude.ai) von Anthropic) erstellt und vom Autor geprüft und getestet.
 
 Keine Verbindung zu Web Logbook, Airbus oder dem B612-Projekt.
 

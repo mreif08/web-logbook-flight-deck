@@ -97,6 +97,7 @@ screenshots/
 
 - Idea and `-custom-dir` approach inspired by [web-logbook-horizon](https://github.com/benbox69/web-logbook-horizon) by benbox69 (MIT).
 - Third-party assets are listed in [NOTICE.md](NOTICE.md).
+- This theme was created with AI assistance ([Claude](https://claude.ai) by Anthropic) and reviewed and tested by the author.
 
 Not affiliated with Web Logbook, Airbus or the B612 project.
 
