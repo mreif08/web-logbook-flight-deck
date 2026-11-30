@@ -1,0 +1,392 @@
+/* ==========================================================================
+   FLIGHT DECK — aviation theme for Web Logbook (custom.css)
+   Accent: navy blue · Fonts: Manrope + B612 Mono (cockpit display typeface)
+   Fonts are embedded at the end of the built file → no external requests.
+   Light/dark follows the app's own theme switch.
+   Source file — build theme/custom.css with: python3 tools/build.py
+   ========================================================================== */
+
+/* ---------- Colors & sizes (customize here) ---------- */
+body {
+  --fd-navy:        #123a7a;   /* main accent: fills, buttons, active items */
+  --fd-navy-deep:   #0a2552;   /* darker step for gradients */
+  --fd-navy-text:   #173f86;   /* accent for text/icons (readable on background) */
+  --fd-sky:         #2f6fd6;   /* focus ring, links */
+  --fd-amber:       #d99a00;   /* warnings only (caution) */
+  --fd-green:       #1f9d55;   /* success only */
+
+  --fd-bg:          #f2f5fa;
+  --fd-card:        #ffffff;
+  --fd-inset:       #f6f8fc;
+  --fd-raised:      #edf1f8;
+  --fd-line:        rgba(10, 30, 70, 0.10);
+  --fd-line-strong: rgba(10, 30, 70, 0.19);
+  --fd-text:        #0b1a33;
+  --fd-muted:       #5b6883;
+  --fd-hover:       rgba(18, 58, 122, 0.06);
+  --fd-selected:    rgba(18, 58, 122, 0.11);
+  --fd-glass:       rgba(255, 255, 255, 0.78);
+  --fd-shadow:      0 1px 2px rgba(10, 30, 70, 0.05), 0 18px 36px -26px rgba(10, 30, 70, 0.30);
+  --fd-grid:        rgba(18, 58, 122, 0.045);
+  --fd-grid-major:  rgba(18, 58, 122, 0.085);
+  --fd-glow:        radial-gradient(1100px 600px at 85% -15%, rgba(18, 58, 122, 0.10), transparent 60%);
+  --fd-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60'%3E%3Cg fill='none' stroke='%23123a7a' stroke-width='1.6' opacity='.55'%3E%3Cpath d='M12 45 Q300 -5 556 37' stroke-dasharray='8 7'/%3E%3Ccircle cx='12' cy='45' r='5'/%3E%3Cpath d='M292 10 L300 18 L292 26 L284 18 Z'/%3E%3C/g%3E%3Cpath fill='%23123a7a' opacity='.75' transform='translate(574 40) rotate(99) scale(1.15) translate(-12 -12)' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E");
+  --fd-rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%23123a7a'%3E%3Ccircle cx='200' cy='200' r='170' stroke-width='10' stroke-dasharray='1.2 13.635' opacity='.55'/%3E%3Ccircle cx='200' cy='200' r='170' stroke-width='22' stroke-dasharray='2.4 86.61' stroke-dashoffset='1.2'/%3E%3Ccircle cx='200' cy='200' r='184' stroke-width='1.2'/%3E%3Ccircle cx='200' cy='200' r='120' stroke-width='1' stroke-dasharray='4 6'/%3E%3Cpath d='M200 40 L212 200 L200 360 L188 200 Z M40 200 L200 188 L360 200 L200 212 Z' stroke-width='1.4'/%3E%3C/g%3E%3Ctext x='200' y='20' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%23123a7a'%3EN%3C/text%3E%3C/svg%3E");
+  --fd-rose-opacity: 0.14;
+
+  --fd-sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fd-mono: 'B612 Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --fd-r: 14px;
+  --fd-r-sm: 10px;
+}
+
+body:has(button[aria-label="Switch to light mode"]) {
+  --fd-navy:        #1c4b9c;
+  --fd-navy-deep:   #0f2e66;
+  --fd-navy-text:   #86aaf2;
+  --fd-sky:         #5b8ff0;
+  --fd-amber:       #ffbf3c;
+  --fd-green:       #4ccf86;
+
+  --fd-bg:          #050b17;
+  --fd-card:        #0a1427;
+  --fd-inset:       #07101f;
+  --fd-raised:      #0f1c36;
+  --fd-line:        rgba(130, 165, 235, 0.13);
+  --fd-line-strong: rgba(130, 165, 235, 0.25);
+  --fd-text:        #e7edf8;
+  --fd-muted:       #8b9ab6;
+  --fd-hover:       rgba(130, 165, 235, 0.07);
+  --fd-selected:    rgba(40, 90, 190, 0.28);
+  --fd-glass:       rgba(6, 13, 27, 0.80);
+  --fd-shadow:      0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 22px 44px -28px rgba(0, 0, 0, 0.9);
+  --fd-grid:        rgba(130, 165, 235, 0.035);
+  --fd-grid-major:  rgba(130, 165, 235, 0.07);
+  --fd-glow:        radial-gradient(1100px 620px at 85% -15%, rgba(28, 75, 156, 0.32), transparent 60%);
+  --fd-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 60'%3E%3Cg fill='none' stroke='%2386aaf2' stroke-width='1.6' opacity='.55'%3E%3Cpath d='M12 45 Q300 -5 556 37' stroke-dasharray='8 7'/%3E%3Ccircle cx='12' cy='45' r='5'/%3E%3Cpath d='M292 10 L300 18 L292 26 L284 18 Z'/%3E%3C/g%3E%3Cpath fill='%2386aaf2' opacity='.75' transform='translate(574 40) rotate(99) scale(1.15) translate(-12 -12)' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E");
+  --fd-rose: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cg fill='none' stroke='%2386aaf2'%3E%3Ccircle cx='200' cy='200' r='170' stroke-width='10' stroke-dasharray='1.2 13.635' opacity='.55'/%3E%3Ccircle cx='200' cy='200' r='170' stroke-width='22' stroke-dasharray='2.4 86.61' stroke-dashoffset='1.2'/%3E%3Ccircle cx='200' cy='200' r='184' stroke-width='1.2'/%3E%3Ccircle cx='200' cy='200' r='120' stroke-width='1' stroke-dasharray='4 6'/%3E%3Cpath d='M200 40 L212 200 L200 360 L188 200 Z M40 200 L200 188 L360 200 L200 212 Z' stroke-width='1.4'/%3E%3C/g%3E%3Ctext x='200' y='20' font-family='monospace' font-size='22' font-weight='700' text-anchor='middle' fill='%2386aaf2'%3EN%3C/text%3E%3C/svg%3E");
+  --fd-rose-opacity: 0.10;
+}
+
+/* ---------- Base & background (chart grid + compass rose) ---------- */
+html { background: #f2f5fa; min-height: 100%; color-scheme: light; }
+html:has(button[aria-label="Switch to light mode"]) { background: #050b17; color-scheme: dark; }
+
+body {
+  background-color: var(--fd-bg) !important;
+  background-image:
+    var(--fd-glow),
+    linear-gradient(var(--fd-grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fd-grid-major) 1px, transparent 1px),
+    linear-gradient(var(--fd-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fd-grid) 1px, transparent 1px) !important;
+  background-size: auto, 160px 160px, 160px 160px, 32px 32px, 32px 32px !important;
+  background-attachment: fixed !important;
+  color: var(--fd-text);
+  font-family: var(--fd-sans);
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+/* compass rose bottom right, decorative only */
+body::after {
+  content: ''; position: fixed; z-index: 0; pointer-events: none;
+  right: -150px; bottom: -150px; width: 620px; height: 620px;
+  background: var(--fd-rose) center / contain no-repeat;
+  opacity: var(--fd-rose-opacity);
+}
+#root { position: relative; z-index: 1; }
+
+body, body .MuiTypography-root, body .MuiButton-root, body .MuiInputBase-root, body .MuiTableCell-root,
+body .MuiDataGrid-root, body .MuiTab-root, body .MuiChip-root, body .MuiFormControlLabel-label,
+body .MuiMenuItem-root, body .MuiTooltip-tooltip {
+  font-family: var(--fd-sans) !important;
+}
+::selection { background: rgba(47, 111, 214, 0.35); }
+body .MuiTypography-h1, body .MuiTypography-h2, body .MuiTypography-h3,
+body .MuiTypography-h4, body .MuiTypography-h5, body .MuiTypography-h6 { letter-spacing: -0.02em; font-weight: 700; }
+
+body a:not(.MuiButtonBase-root) { color: var(--fd-sky); text-decoration: none; }
+body a:not(.MuiButtonBase-root):hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Top bar ---------- */
+body .MuiAppBar-root {
+  /* dashed flight route with waypoints in the top bar */
+  background: var(--fd-route) right 110px center / auto 40px no-repeat, var(--fd-glass) !important;
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  color: var(--fd-text) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+/* top bar bottom edge as a runway: navy band with dashed centerline */
+body .MuiAppBar-root::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .95) 0 22px, transparent 22px 40px) center / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--fd-navy-deep), var(--fd-navy) 50%, var(--fd-navy-deep));
+}
+body .MuiAppBar-root .MuiTypography-h6 {
+  display: inline-flex; align-items: center; gap: 11px;
+  font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em;
+}
+/* logo: aircraft symbol in a navy badge */
+body .MuiAppBar-root .MuiTypography-h6::before {
+  content: ''; flex: none; width: 30px; height: 30px; border-radius: 9px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' transform='rotate(45 12 12)' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/svg%3E") center / 18px no-repeat,
+    linear-gradient(145deg, var(--fd-navy) 0%, var(--fd-navy-deep) 100%);
+  box-shadow: 0 6px 16px -6px rgba(10, 37, 82, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+body .MuiAppBar-root .MuiChip-root {
+  height: 22px; border-radius: 6px;
+  font-size: 11px; font-weight: 700;
+  color: var(--fd-navy-text); background: var(--fd-selected);
+  border: 1px solid color-mix(in srgb, var(--fd-navy-text) 30%, transparent);
+}
+
+/* ---------- Sidebar ---------- */
+body .MuiDrawer-paper {
+  background: var(--fd-glass) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right: 1px solid var(--fd-line) !important;
+  color: var(--fd-text);
+}
+body .MuiDrawer-paper .MuiList-root { padding: 12px 10px; }
+body .MuiDrawer-paper .MuiListItem-root { padding: 0; margin-bottom: 2px; }
+body .MuiListItemButton-root {
+  position: relative; opacity: 1 !important;
+  border-radius: var(--fd-r-sm) !important;
+  padding: 8px 12px !important;
+  color: var(--fd-muted);
+  transition: background .15s, color .15s;
+}
+body .MuiListItemButton-root .MuiListItemText-primary { font-weight: 600; font-size: 13.5px; }
+body .MuiListItemButton-root .MuiListItemIcon-root { min-width: 0; margin-right: 4px; }
+body .MuiListItemButton-root .MuiSvgIcon-root { color: var(--fd-muted) !important; width: 19px; height: 19px; transition: color .15s; }
+body .MuiListItemButton-root:hover { background: var(--fd-hover) !important; color: var(--fd-text); }
+body .MuiListItemButton-root:hover .MuiSvgIcon-root { color: var(--fd-text) !important; }
+
+/* active item: navy fill + runway-centerline marker */
+body .MuiListItemButton-root.Mui-selected,
+body .MuiListItemButton-root[data-fd-active], body .MuiListItemButton-root[data-fl-active] {
+  background: linear-gradient(135deg, var(--fd-navy), var(--fd-navy-deep)) !important;
+  color: #fff;
+  box-shadow: 0 10px 22px -14px rgba(10, 37, 82, 0.9);
+}
+body .MuiListItemButton-root.Mui-selected::before,
+body .MuiListItemButton-root[data-fd-active]::before, body .MuiListItemButton-root[data-fl-active]::before {
+  content: ''; position: absolute; left: 6px; top: 9px; bottom: 9px; width: 2px; border-radius: 2px;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .9) 0 5px, transparent 5px 9px);
+}
+body .MuiListItemButton-root.Mui-selected .MuiSvgIcon-root,
+body .MuiListItemButton-root[data-fd-active] .MuiSvgIcon-root, body .MuiListItemButton-root[data-fl-active] .MuiSvgIcon-root,
+body .MuiListItemButton-root.Mui-selected .MuiTypography-root,
+body .MuiListItemButton-root[data-fd-active] .MuiTypography-root, body .MuiListItemButton-root[data-fl-active] .MuiTypography-root {
+  color: #fff !important;
+}
+body .MuiDivider-root { border-color: var(--fd-line) !important; margin: 8px 6px !important; }
+
+/* ---------- Cards & surfaces ---------- */
+body .MuiPaper-root:not(.MuiAppBar-root):not(.MuiDrawer-paper) {
+  background-color: var(--fd-card) !important;
+  background-image: none !important;
+  color: var(--fd-text);
+  border: 1px solid var(--fd-line);
+  border-radius: var(--fd-r);
+  box-shadow: var(--fd-shadow);
+}
+body .MuiCardContent-root { padding: 18px 20px !important; }
+body .MuiCardContent-root:last-child { padding-bottom: 18px !important; }
+body .MuiCardHeader-root { padding: 0 0 12px !important; }
+
+/* section titles ("LOGBOOK", "STATS" …) with waypoint diamond */
+body .MuiTypography-overline {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px !important; font-weight: 700; letter-spacing: .14em !important; color: var(--fd-text);
+}
+body .MuiCardHeader-title.MuiTypography-overline,
+body .MuiAccordionSummary-content .MuiTypography-overline {
+  display: flex; width: 100%; font-size: 11.5px !important; color: var(--fd-navy-text);
+}
+body .MuiCardHeader-title.MuiTypography-overline::before,
+body .MuiAccordionSummary-content .MuiTypography-overline::before {
+  content: ''; flex: none; width: 8px; height: 8px; margin: 0 2px; transform: rotate(45deg);
+  border: 2px solid var(--fd-navy-text); border-radius: 1px;
+}
+/* title continues as a dashed route to the next waypoint */
+body .MuiCardHeader-title.MuiTypography-overline::after,
+body .MuiAccordionSummary-content .MuiTypography-overline::after {
+  content: ''; flex: 1; min-width: 24px; height: 9px; margin-left: 6px;
+  background:
+    radial-gradient(circle, var(--fd-navy-text) 0 2.5px, transparent 3px) right center / 9px 9px no-repeat,
+    radial-gradient(circle, transparent 0 3.2px, var(--fd-navy-text) 3.6px 4.4px, transparent 4.8px) right center / 9px 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--fd-line-strong) 0 7px, transparent 7px 13px) left center / calc(100% - 14px) 1.5px no-repeat;
+}
+
+/* stat tiles = instrument readouts */
+body .MuiCard-root .MuiCard-root {
+  position: relative; overflow: hidden;
+  background-color: var(--fd-inset) !important;
+  border-radius: 12px; box-shadow: none;
+  transition: border-color .15s, transform .15s;
+}
+body .MuiCard-root .MuiCard-root::before {           /* accent edge on top */
+  content: ''; position: absolute; left: 0; top: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--fd-navy), transparent 80%);
+}
+body .MuiCard-root .MuiCard-root::after {            /* scale like a speed tape */
+  content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 11px;
+  background:
+    repeating-linear-gradient(90deg, var(--fd-navy-text) 0 1.5px, transparent 1.5px 40px) left bottom / 100% 11px no-repeat,
+    repeating-linear-gradient(90deg, var(--fd-line-strong) 0 1px, transparent 1px 8px) left bottom / 100% 6px no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 30%, transparent); mask: linear-gradient(90deg, #000 30%, transparent);
+}
+body .MuiCard-root .MuiCard-root:hover { border-color: var(--fd-line-strong); transform: translateY(-1px); }
+body .MuiCard-root .MuiCard-root .MuiCardContent-root { padding: 14px 16px 16px !important; }
+body .MuiCard-root .MuiCard-root .MuiTypography-caption {
+  display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--fd-muted);
+}
+body .MuiCard-root .MuiCard-root .MuiTypography-h4 {
+  margin-top: 6px; font-weight: 800; font-size: 1.8rem; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em; color: var(--fd-text);
+}
+
+/* menus, dialogs, popovers */
+body .MuiMenu-paper, body .MuiPopover-paper, body .MuiAutocomplete-paper {
+  background-color: color-mix(in srgb, var(--fd-card) 95%, transparent) !important;
+  backdrop-filter: blur(14px); border-radius: 12px !important;
+}
+body .MuiDialog-paper { border-radius: 18px !important; }
+body .MuiBackdrop-root:not(.MuiBackdrop-invisible) { backdrop-filter: blur(5px); background: rgba(3, 8, 20, 0.5); }
+body .MuiMenuItem-root { border-radius: 8px; margin: 2px 6px; }
+body .MuiMenuItem-root:hover { background: var(--fd-hover); }
+body .MuiMenuItem-root.Mui-selected { background: var(--fd-selected) !important; }
+body .MuiAccordion-root::before { display: none; }
+
+/* ---------- Buttons ---------- */
+body .MuiButton-root { text-transform: none; font-weight: 700; border-radius: var(--fd-r-sm); padding: 7px 18px; letter-spacing: 0; }
+body .MuiButton-contained {
+  background: linear-gradient(180deg, var(--fd-navy), var(--fd-navy-deep)) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow: 0 8px 20px -12px rgba(10, 37, 82, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+body .MuiButton-contained:hover { filter: brightness(1.15); }
+body .MuiButton-outlined { border-color: var(--fd-line-strong) !important; color: var(--fd-text) !important; }
+body .MuiButton-outlined:hover { border-color: var(--fd-navy-text) !important; background: var(--fd-hover) !important; }
+body .MuiButton-text { color: var(--fd-navy-text); }
+body .MuiIconButton-root { border-radius: var(--fd-r-sm); color: var(--fd-muted); }
+body .MuiIconButton-root:hover { background: var(--fd-hover); color: var(--fd-text); }
+body .MuiFab-root { background: linear-gradient(180deg, var(--fd-navy), var(--fd-navy-deep)); color: #fff; }
+body .MuiToggleButton-root { border-color: var(--fd-line-strong); color: var(--fd-muted); text-transform: none; font-weight: 600; }
+body .MuiToggleButton-root.Mui-selected { background: var(--fd-selected); color: var(--fd-text); }
+body .MuiChip-root { border-radius: 7px; font-weight: 600; }
+
+/* ---------- Inputs ---------- */
+body .MuiOutlinedInput-root { border-radius: var(--fd-r-sm); background: var(--fd-inset); color: var(--fd-text); transition: box-shadow .15s; }
+body .MuiOutlinedInput-notchedOutline { border-color: var(--fd-line) !important; }
+body .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: var(--fd-line-strong) !important; }
+body .MuiOutlinedInput-root.Mui-focused { box-shadow: 0 0 0 3px color-mix(in srgb, var(--fd-sky) 25%, transparent); }
+body .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--fd-sky) !important; border-width: 1px !important; }
+body .MuiInputLabel-root { color: var(--fd-muted); }
+body .MuiInputLabel-root.Mui-focused { color: var(--fd-sky); }
+body .MuiSwitch-root .Mui-checked + .MuiSwitch-track { background-color: var(--fd-navy) !important; opacity: 1; }
+body .MuiSwitch-root .Mui-checked .MuiSwitch-thumb { color: #fff; }
+body .MuiCheckbox-root.Mui-checked, body .MuiRadio-root.Mui-checked { color: var(--fd-navy-text) !important; }
+
+/* ---------- Tabs, pagination, misc ---------- */
+body .MuiTabs-indicator { background: var(--fd-navy-text); height: 3px; border-radius: 3px 3px 0 0; }
+body .MuiTab-root { text-transform: none; font-weight: 700; }
+body .MuiTab-root.Mui-selected { color: var(--fd-text); }
+body .MuiPaginationItem-root { border-radius: 8px; border-color: var(--fd-line); color: var(--fd-text); font-weight: 700; }
+body .MuiPaginationItem-root.Mui-selected { background: var(--fd-navy) !important; color: #fff; border-color: transparent; }
+body .MuiTooltip-tooltip { background: var(--fd-raised); color: var(--fd-text); border: 1px solid var(--fd-line-strong); border-radius: 8px; font-size: 12px; }
+body .MuiLinearProgress-barColorPrimary { background: linear-gradient(90deg, var(--fd-navy), var(--fd-sky)); }
+
+/* currency status: white label on the bar, dark track for contrast */
+body .MuiDataGrid-cell:has(.MuiLinearProgress-root),
+body .MuiDataGrid-cell:has(.MuiLinearProgress-root) *:not(.MuiLinearProgress-root):not(.MuiLinearProgress-bar) {
+  color: #fff !important;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+body .MuiDataGrid-cell .MuiLinearProgress-root { background-color: #66738f !important; border-radius: 4px; }
+body .MuiAlert-root { border-radius: 12px; border: 1px solid var(--fd-line); }
+body .MuiAlert-standardWarning, body .MuiAlert-outlinedWarning { border-left: 4px solid var(--fd-amber); }
+body .MuiAlert-standardSuccess, body .MuiAlert-outlinedSuccess { border-left: 4px solid var(--fd-green); }
+
+/* ---------- Data grid (logbook & lists) ---------- */
+body .MuiDataGrid-root {
+  --DataGrid-t-color-background-base: transparent;
+  --DataGrid-t-header-background-base: transparent;
+  --DataGrid-t-color-border-base: var(--fd-line);
+  --DataGrid-t-color-foreground-base: var(--fd-text);
+  --DataGrid-t-color-foreground-muted: var(--fd-muted);
+  --DataGrid-t-color-interactive-hover: var(--fd-hover);
+  --DataGrid-t-color-interactive-selected: var(--fd-selected);
+  --DataGrid-t-color-background-overlay: var(--fd-card);
+  --DataGrid-containerBackground: var(--fd-raised);
+  --DataGrid-pinnedBackground: var(--fd-card);
+  background: transparent; border: 0; border-radius: var(--fd-r); color: var(--fd-text);
+}
+body .MuiDataGrid-withBorderColor { border-color: var(--fd-line) !important; }
+body .MuiDataGrid-columnHeaders, body .MuiDataGrid-columnHeader, body .MuiDataGrid-filler,
+body .MuiDataGrid-scrollbarFiller { background: var(--fd-raised) !important; }
+body .MuiDataGrid-columnHeaders { border-radius: 10px 10px 0 0; border-bottom: 2px solid var(--fd-navy) !important; }
+body .MuiDataGrid-columnHeader { padding: 0 6px !important; }
+body .MuiDataGrid-columnHeaderTitle { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--fd-muted); }
+body .MuiDataGrid-columnHeader--filledGroup .MuiDataGrid-columnHeaderTitle { color: var(--fd-navy-text); letter-spacing: .12em; }
+body .MuiDataGrid-columnSeparator { color: var(--fd-line); }
+
+body .MuiDataGrid-cell, body .MuiDataGrid-footerCell {
+  font-size: 12.5px; font-variant-numeric: tabular-nums;
+  padding: 0 6px !important; border-color: var(--fd-line) !important; color: var(--fd-text);
+}
+/* airports & registrations in cockpit typeface */
+body .MuiDataGrid-cell[data-field="departure_place"], body .MuiDataGrid-cell[data-field="arrival_place"] {
+  font-family: var(--fd-mono) !important; font-weight: 700; letter-spacing: .04em;
+}
+/* takeoff/landing symbol before airports */
+body .MuiDataGrid-cell[data-field="departure_place"]::before,
+body .MuiDataGrid-cell[data-field="arrival_place"]::before {
+  content: ''; display: inline-block; flex: none; vertical-align: -3px;
+  width: 15px; height: 15px; margin-right: 6px; background: var(--fd-navy-text);
+  -webkit-mask: var(--fd-ico) center / contain no-repeat; mask: var(--fd-ico) center / contain no-repeat;
+}
+body .MuiDataGrid-cell[data-field="departure_place"] {
+  --fd-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 1.82 3.16.77 1.33 1.6-.43 5.31-1.42 4.35-1.16L21 11.49c.81-.23 1.28-1.05 1.07-1.85z'/%3E%3C/svg%3E");
+}
+body .MuiDataGrid-cell[data-field="arrival_place"] {
+  --fd-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z'/%3E%3C/svg%3E");
+}
+body .MuiDataGrid-cell[data-field="aircraft_reg"] { font-family: var(--fd-mono) !important; color: var(--fd-navy-text); font-weight: 700; }
+body .MuiDataGrid-cell[data-field$="_time"]:not([data-field="total_time"]) { color: color-mix(in srgb, var(--fd-text) 65%, transparent); }
+body .MuiDataGrid-cell[data-field="total_time"] { font-weight: 800; }
+body .MuiDataGrid-cell a { color: var(--fd-navy-text) !important; font-weight: 600; text-decoration: none; }
+body .MuiDataGrid-cell a:hover { text-decoration: underline; }
+body .MuiDataGrid-row { transition: background .12s; }
+body .MuiDataGrid-row:hover { background: var(--fd-hover) !important; box-shadow: inset 3px 0 0 var(--fd-navy); }
+body .MuiDataGrid-row.Mui-selected { background: var(--fd-selected) !important; }
+body .MuiDataGrid-virtualScroller, body .MuiDataGrid-toolbarContainer, body .MuiDataGrid-toolbar { background: transparent; }
+body .MuiDataGrid-overlay { background: transparent; color: var(--fd-muted); }
+body .MuiDataGrid-footerContainer { background: var(--fd-inset); border-top-color: var(--fd-line) !important; border-radius: 0 0 10px 10px; }
+body .MuiDataGrid-footerContainer > div:first-child, body .MuiDataGrid-footerContainer > div:first-child * { font-size: 12px !important; font-weight: 700; }
+body .MuiTablePagination-root, body .MuiTablePagination-root .MuiTypography-root { font-size: 12px; color: var(--fd-muted); }
+
+/* ---------- Plain tables ---------- */
+body .MuiTableContainer-root { border-radius: var(--fd-r); }
+body .MuiTableCell-root { border-color: var(--fd-line) !important; color: var(--fd-text); }
+body .MuiTableCell-head { background: var(--fd-raised) !important; color: var(--fd-muted); font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+body .MuiTableRow-hover:hover { background: var(--fd-hover) !important; }
+
+/* ---------- Scrollbars ---------- */
+* { scrollbar-width: thin; scrollbar-color: var(--fd-line-strong) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--fd-line-strong); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+
+/* ---------- Reduce motion if requested by the OS ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body * { transition: none !important; }
+  body .MuiCard-root .MuiCard-root:hover { transform: none; }
+}
